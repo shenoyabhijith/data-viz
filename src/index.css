@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Research Report Design System - Magazine-quality typography and layout */
+
+@layer base {
+  :root {
+    /* Brand colors - sophisticated research publication palette */
+    --background: 0 0% 99%;
+    --foreground: 210 24% 16%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 24% 16%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 24% 16%;
+
+    --primary: 220 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 24% 16%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 210 16% 46%;
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 100% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 100% 50%;
+
+    --radius: 0.5rem;
+
+    /* Report-specific design tokens */
+    --report-navy: 220 26% 14%;
+    --report-navy-light: 220 26% 94%;
+    --report-blue: 220 100% 50%;
+    --report-blue-light: 220 100% 96%;
+    --report-gray: 210 16% 46%;
+    --report-gray-light: 210 20% 96%;
+    
+    /* Typography scale for long-form content */
+    --font-display: 'Crimson Pro', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    /* Spacing for magazine layout */
+    --section-gap: 4rem;
+    --paragraph-gap: 1.5rem;
+    
+    /* Shadows for elevated elements */
+    --shadow-report: 0 4px 20px -2px hsl(220 26% 14% / 0.1);
+    --shadow-exhibit: 0 2px 12px -2px hsl(220 26% 14% / 0.08);
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 100% 50%), hsl(220 100% 60%));
+    --gradient-subtle: linear-gradient(180deg, hsl(220 13% 99%), hsl(220 13% 96%));
+  }
+
+  .dark {
+    --background: 220 26% 14%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 26% 14%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 26% 14%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 220 100% 60%;
+    --primary-foreground: 220 26% 14%;
+
+    --secondary: 220 26% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 26% 18%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 220 26% 18%;
+    --accent-foreground: 220 100% 60%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 26% 18%;
+    --input: 220 26% 18%;
+    --ring: 220 100% 60%;
+
+    --report-navy: 210 40% 98%;
+    --report-navy-light: 220 26% 18%;
+    --report-blue: 220 100% 60%;
+    --report-blue-light: 220 100% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Typography classes for reports */
+  .report-title {
+    @apply text-4xl md:text-5xl font-semibold leading-tight;
+    font-family: 'Crimson Pro', serif;
+    color: hsl(var(--report-navy));
+  }
+
+  .report-subtitle {
+    @apply text-2xl md:text-3xl font-medium leading-relaxed;
+    font-family: 'Crimson Pro', serif;
+    color: hsl(var(--report-navy));
+  }
+
+  .report-heading {
+    @apply text-xl md:text-2xl font-medium leading-snug;
+    font-family: 'Crimson Pro', serif;
+    color: hsl(var(--report-navy));
+  }
+
+  .report-body {
+    @apply text-base leading-relaxed;
+    color: hsl(var(--foreground));
+  }
+
+  .report-caption {
+    @apply text-sm leading-relaxed;
+    color: hsl(var(--report-gray));
+  }
+
+  .report-meta {
+    @apply text-sm font-medium;
+    color: hsl(var(--report-gray));
+  }
+
+  /* Layout utilities */
+  .report-container {
+    @apply max-w-4xl mx-auto px-6 lg:px-8;
+  }
+
+  .report-section {
+    @apply mb-16;
+  }
+
+  .report-card {
+    @apply bg-card border border-border rounded-lg p-6;
+    box-shadow: var(--shadow-exhibit);
+  }
+
+  /* Print optimizations */
+  @media print {
+    .no-print { display: none !important; }
+    .break-inside-avoid { break-inside: avoid; }
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .report-title { color: #1e293b !important; }
+    .report-heading { color: #1e293b !important; }
+    nav, button { display: none !important; }
+    a { text-decoration: none; color: black; }
+  }
+}
+
